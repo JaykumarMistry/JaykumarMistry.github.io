@@ -1056,6 +1056,14 @@ footer span { color: var(--green); }
   .nav-links { display: none; }
   #nav { padding: 0 20px; }
 
+  /* Fix #1: switch hero from center to top-aligned so label/name
+     are never pushed above the viewport when content overflows */
+  #hero {
+    justify-content: flex-start;
+    padding-top: 88px; /* clear the fixed nav */
+    padding-bottom: 100px;
+  }
+
   .season-timeline { padding: 0; }
   .season-timeline::before { left: 16px; }
   .season-card {
@@ -1084,6 +1092,40 @@ footer span { color: var(--green); }
   .projects-grid { grid-template-columns: 1fr; }
   .hero-stats { flex-direction: column; align-items: center; }
   .stat-box { width: 200px; }
+
+  /* Fix #1 cont: reduce min font-size so name fits narrow screens */
+  .hero-name {
+    font-size: clamp(52px, 15vw, 200px);
+    letter-spacing: 2px;
+  }
+
+  /* Fix #2: hero CTAs — keep them above the pitch-3d gradient */
+  .hero-ctas {
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Fix #3: formation rows — prevent wrapping by scaling nodes down */
+  .formation-row {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .player-node {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 4px;
+  }
+  /* override inline width/height on every circle incl. GK */
+  #formation .player-circle {
+    width: 50px !important;
+    height: 50px !important;
+    box-sizing: border-box;
+  }
+  .player-rating { font-size: 14px; }
+  .player-pos    { font-size: 7px; }
+  .player-name   { font-size: 8px; max-width: none; letter-spacing: 0.5px; }
+  .player-sub    { font-size: 7px; }
 }
 </style>
 </head>
